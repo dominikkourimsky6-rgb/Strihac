@@ -7,6 +7,8 @@ from pathlib import Path
 import imageio_ffmpeg
 import streamlit as st
 
+import paywall
+
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
 MAX_SECONDS = 180
@@ -91,8 +93,9 @@ def cut_video(source, target, segments, workdir):
     ])
 
 
-st.set_page_config(page_title="AI strihač videa", page_icon="✂️")
-st.title("✂️ Automatický strih ticha")
+st.set_page_config(page_title="Davis Clips", page_icon="✂️")
+st.title("✂️ Davis Clips")
+paywall.require_access()
 st.caption("Video max. 3 minúty.")
 
 uploaded = st.file_uploader("Nahraj surové video", type=["mp4", "mov"])
