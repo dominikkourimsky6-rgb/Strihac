@@ -93,10 +93,10 @@ def cut_video(source, target, segments, workdir):
     ])
 
 
-LOGO = str(next(Path(__file__).parent.glob("Gemini_Generated_*")))
+LOGO = str(next(p for p in Path(__file__).parent.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg") and not p.name.startswith("Gemini")))
 st.set_page_config(page_title="Davis Clips", page_icon=LOGO)
 st.image(LOGO, width=160)
-st.title("Davis Clips")
+
 paywall.require_access()
 st.caption("Video max. 3 minúty.")
 
